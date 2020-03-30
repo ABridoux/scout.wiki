@@ -1,4 +1,4 @@
-Here is a small script to know if scout is install on a Mac from [Thijs Xhaflaire](https://github.com/txhaflaire/). It can be useful to report this information to a MDM server for example.
+Here is a small script to know if scout is installed on a Mac from [Thijs Xhaflaire](https://github.com/txhaflaire/). It can be useful to report this information to a MDM server for example.
 
 ```bash
 #!/bin/zsh

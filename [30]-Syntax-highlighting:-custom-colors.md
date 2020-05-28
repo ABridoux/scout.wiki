@@ -5,7 +5,7 @@ From version *1.2.0*, by editing a `Plist` file, you can specify custom colors t
 The file has one section per supported format: currently **Json**, **Plist** and **Xml**. Here are each format possible keys:
 - Json: `punctuation`, `keyName`, `keyValue`
 - Plist: `tag`, `keyName`, `keyValue`, `header`, `comment`
-- Xml: `punctuation`, `openingTag`, `closingTag`, `key`, `header`, `comment`
+- Xml (enhanced by default): `punctuation`, `openingTag`, `closingTag`, `key`, `header`, `comment`
 
 All **sections are optional**, as well as **their keys**.
 

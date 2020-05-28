@@ -1,4 +1,4 @@
-By editing a `Plist` file, you can specify custom colors to use when **Scout** will highlight the output. This file has to be in the folder *~/.scout* and be named *Colors.plist*. So the final path is *~/.scout/Colors.plist*.
+From version *1.2.0*, by editing a `Plist` file, you can specify custom colors to use when **Scout** will highlight the output. This file has to be in the folder *~/.scout* and be named *Colors.plist*. So the final path is *~/.scout/Colors.plist*.
 
 ## Keys list
 

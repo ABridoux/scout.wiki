@@ -1,0 +1,33 @@
+By editing a `Plist` file, you can specify custom colors to use when **Scout** will highlight the output. This file has to be in the folder *~/.scout* and be named *Colors.plist*. So the final path is *~/.scout/Colors.plist*.
+
+## Keys list
+
+The file has one section per supported format: currently **Json**, **Plist** and **Xml**. Here are each format possible keys:
+- Json: `punctuation`, `keyName`, `keyValue`
+- Plist: `tag`, `keyName`, `keyValue`, `header`, `comment`
+- Xml: `punctuation`, `openingTag`, `closingTag`, `key`, `header`, `comment`
+
+All **sections are optional**, as well as **their keys**.
+
+## Colors
+To specify a color, you have to write the integer corresponding to it, as explained on [this website](https://misc.flogisoft.com/bash/tip_colors_and_formatting). Here is the table as displayed on the website:
+
+![](https://misc.flogisoft.com/_media/bash/colors_format/256_colors_fg.png)
+
+## Example
+To change the Json key names color to green (color code: 46), here is the *Colors.plist* file:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>json</key>
+	<dict>
+		<key>keyName</key>
+		<integer>46</integer>
+	</dict>
+	<key>plist</key>
+</dict>
+</plist>
+```

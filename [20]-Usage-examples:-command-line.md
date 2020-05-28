@@ -1,0 +1,147 @@
+## Some remarks
+### Invalid paths
+When getting/setting/deleting a value, if a key does not exist in the path, an error will be returned/thrown.
+
+### `add` command specificities
+- When adding a value, all the keys which do not exist in the path will be created. Thus, to add a dictionary or an array, you have to specify one child key. Otherwise scout will consider that it is a single value which should be added.
+- That said: when accessing an array child key using the index `-1` with the `add` command, the program will add a new key rather than accessing the last element of the array.
+- Adding a value to an existing key is the same as using the `set` command.
+
+## Playground
+You can find and try examples with one file *People* using the different available formats in the [Playground folder](Playground). The folder contains an *Example commands* file so that you can see how to use the same commands to parse the different formats.
+
+## Examples
+Given the following Json (as input stream or file with the `input` option)
+
+```json
+{
+  "people": {
+    "Tom": {
+      "height": 175,
+      "age": 68,
+      "hobbies": [
+        "cooking",
+        "guitar"
+      ]
+    },
+    "Arnaud": {
+      "height": 180,
+      "age": 23,
+      "hobbies": [
+        "video games",
+        "party",
+        "tennis"
+      ]
+    }
+  }
+}
+```
+
+### Reading
+`scout "people.Tom.hobbies[0]"` will output "cooking"
+
+`scout "people.Arnaud.height"` will output "180"
+
+`scout "people.Arnaud"` will output Arnaud dictionary:
+
+```json
+"height": 180,
+"age": 23,
+"hobbies": [
+    "video games",
+    "party",
+    "tennis"
+]
+```
+
+`scout` will output the overall Json. No reading path means to read the overall input stream. This is useful when you just want to enjoy the syntax highlighting feature.
+
+
+### Setting
+`scout set "people.Tom.hobbies[0]"=basket` will change Tom first hobby from "cooking" to "basket"
+
+`scout set "people.Arnaud.height=160"` will change Arnaud's height from 180 to 160
+
+`scout set "people.Tom.hobbies[0]=basket" "people.Arnaud.height"=160` will change Tom first hobby from "cooking" to "basket" **and** change Arnaud's height from 180 to 160
+
+`scout set "people.Tom.age=#years#"` will change Tom age key name from #age# to #years#
+
+`scout set "people.Tom.height=/175/"` will change Tom height from 180 to a **String value** "175"
+
+`scout set "people.Tom.height=~175~"` will change Tom height from 180 to a **Real value** 175
+
+### Deleting
+`scout delete "people.Tom.height"` will delete Tom height
+`scout delete "people.Tom.hobbies[0]"` will delete Tom first hobby
+
+### Adding
+`scout add "people.Franklin.height"=165` will create a new dictionary Franklin and add a height key into it with the value 165
+
+`scout add "people.Tom.hobbies[-1]="Playing music"` will add the hobby "Playing music" to Tom hobbies at the end of the array
+
+`scout add "people.Arnaud.hobbies[1]"=reading` will insert the hobby "reading" to Arnaud hobbies between the hobby "video games" and "party"
+
+`scout add "people.Franklin.hobbies[0]"=football` will create a new dictionary Franklin, add a hobbies array into it, and insert the value "football" in the array
+
+`scout add "people.Franklin.height"=/165/` will create a new dictionary Franklin and add a height key into it with the **String value** "165"
+
+`scout set "people.Tom.isChild"=true` or `scout set "people.Tom.isChild=?y?"` will add a key #isChild# to Tom dictionary with the value `true`
+
+### Options
+Each command will have several options, like the possibility to output the modified data to string or into a file.
+
+`cat People.json | scout "people.Tom.height" `
+<br>
+is the same as
+<br>
+`scout "people.Tom.height -i People.json `
+
+The command
+``` bash
+scout set \
+"people.Tom.height"=190 \
+"people.Arnaud.hobbies[1]"=football \
+-m People.json
+```
+ will copy the content in the file *People.json*, modify it and write it back to *People.json*.
+
+The command
+```bash
+scout set \
+"people.Tom.height"=190 \
+"people.Arnaud.hobbies[1]"=football \
+-i People.json -v
+```
+will output the modified data in the console.
+
+### Key names containing dots
+
+If a key name contains dots, e.g. `com.company.product`, you can enclose it between brackets:
+
+```bash
+scout "bundle.(com.company.product).version"
+```
+
+### Forcing a type
+When setting or adding a value, scout will automatically infer the value type. For example, `true` will be interpreted as a boolean, and `25.3` as a real.  That said, you can ask scout to try to force a type when setting or adding a value. This is useful to force a number to be interpreted as a string for example, if the key has to be a string. This type enforcing is not useful for all types and all formats. Xml for example only has string values. Finally, the program will return an error if the value cannot be converted to the given type. For example `Hello` cannot be converted as an Integer, nor a Real. Here is the syntax for each type:
+
+#### String
+`/value/`<br>
+Example: `scout set "path=/valueToConvertToString/"`<br>
+Useful for Plist and Json
+
+#### Boolean
+`?value?`<br>
+ Example: `scout add "path=?valueToConvertToBoolean?"`<br>
+ Useful for Plist and Json<br>
+ Available **recognised boolean strings**: "y", "yes", "Y", "Yes", "YES", "t", "true", "T", "True", "TRUE", "n", "no", "N", "No", "NO", "f", "false", "F", "False", "FALSE"
+ 
+#### Real
+`~value~`<br>
+Example: `scout add "path=~valueToConvertToReal~"`<br>
+Useful for Plist
+
+#### Integer
+`<value>`<br>
+Example: `scout set "path=<valueToConvertToInteger>"`<br>
+Useful for Plist

@@ -10,8 +10,11 @@ When getting/setting/deleting a value, if a key does not exist in the path, an e
 ### Automatic type
 The type of a value is automatically inferred when setting or adding a key value. You can try to force the type with the `as type` parameter. An error will be thrown if the value is not convertible to the given type.
 
+### Subscript
+
 Unlike [SwiftyJson](https://github.com/SwiftyJSON/SwiftyJSON), Scout does not offer the `subscript` methods. As those methods do not allow today to throw an error, using them implies to find sometimes strange ways to return value when the key is missing.
 
+## Examples
 To explore a format, start by creating the corresponding explorer:
 
 ```swift

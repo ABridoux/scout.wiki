@@ -33,3 +33,6 @@ To change the Json key names color to green (color code: 46), here is the *Color
 </dict>
 </plist>
 ```
+
+## Presets
+You can find presets for some macOS terminal default styles in the [Highlight presets folder](https://github.com/ABridoux/scout/tree/master/Highlight-presets)

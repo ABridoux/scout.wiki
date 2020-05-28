@@ -9,6 +9,8 @@ The file has one section per supported format: currently **Json**, **Plist** and
 
 All **sections are optional**, as well as **their keys**.
 
+To understand the keys, you can read [this page](https://github.com/ABridoux/lux/wiki/%5B40%5D-CSS-classes) from the Lux wiki as Scout uses it to highlight the output..
+
 ## Colors
 To specify a color, you have to write the integer corresponding to it, as explained on [this website](https://misc.flogisoft.com/bash/tip_colors_and_formatting). Here is the table as displayed on the website:
 

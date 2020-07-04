@@ -1,6 +1,12 @@
 ## Some remarks
+
+### Colorise
+When dealing with large files (although it is not recommended to ouput large files in the terminal), colorising the ouput might bring to slowdowns. You can deactivate the colorisation with the flag `--no-color`.
+
 ### Invalid paths
 When getting/setting/deleting a value, if a key does not exist in the path, an error will be returned/thrown.
+
+
 
 ### `add` command specificities
 - When adding a value, all the keys which do not exist in the path will be created. Thus, to add a dictionary or an array, you have to specify one child key. Otherwise scout will consider that it is a single value which should be added.

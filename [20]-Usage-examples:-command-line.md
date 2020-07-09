@@ -60,7 +60,7 @@ Given the following Json (as input stream or file with the `input` option)
 ]
 ```
 
-`scout` will output the overall Json. No reading path means to read the overall input stream. This is useful when you just want to enjoy the syntax highlighting feature.
+The command `scout` with no reading path will output the overall Json. No reading path means to read the overall input stream. This is useful when you just want to enjoy the syntax highlighting feature.
 
 
 ### Setting

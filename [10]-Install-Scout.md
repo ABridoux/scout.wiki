@@ -58,7 +58,7 @@ Start by importing the package in your file *Packages.swift*.
 let package = Package (
     ...
     dependencies: [
-        .package(url: "https://github.com/ABridoux/scout", from: "0.1.0")
+        .package(url: "https://github.com/ABridoux/scout", from: "1.0.0")
     ],
     ...
 )

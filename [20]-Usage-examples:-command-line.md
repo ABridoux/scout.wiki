@@ -67,7 +67,7 @@ The command `scout` with no reading path will output the overall Json. No readin
 
 `scout "people.Arnaud.hobbies[#]"` will output the count of Arnaud's hobbies: 3
 
-
+<br>
 
 ### Setting
 `scout set "people.Tom.hobbies[0]"=basket` will change Tom first hobby from "cooking" to "basket"
@@ -82,9 +82,13 @@ The command `scout` with no reading path will output the overall Json. No readin
 
 `scout set "people.Tom.height=~175~"` will change Tom height from 180 to a **Real value** 175
 
+<br>
+
 ### Deleting
 `scout delete "people.Tom.height"` will delete Tom height
 `scout delete "people.Tom.hobbies[0]"` will delete Tom first hobby
+
+<br>
 
 ### Adding
 `scout add "people.Franklin.height"=165` will create a new dictionary Franklin and add a height key into it with the value 165

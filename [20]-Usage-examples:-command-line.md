@@ -60,8 +60,8 @@ Given the following Json (as input stream or file with the `input` option)
 ]
 ```
 
-`scout "people[#]` will output the keys count in `people`: 3
-`scout "people.Tom.hobbies[#]` will output the count of Tom's hobbies in: 2
+`scout "people[#]"` will output the keys count in `people`: 3
+`scout "people.Tom.hobbies[#]"` will output the count of Tom's hobbies: 2
 
 The command `scout` with no reading path will output the overall Json. No reading path means to read the overall input stream. This is useful when you just want to enjoy the syntax highlighting feature.
 

@@ -86,6 +86,7 @@ The command `scout` with no reading path will output the overall Json. No readin
 
 ### Deleting
 `scout delete "people.Tom.height"` will delete Tom height
+
 `scout delete "people.Tom.hobbies[0]"` will delete Tom first hobby
 
 <br>

@@ -18,7 +18,7 @@ Unlike [SwiftyJson](https://github.com/SwiftyJSON/SwiftyJSON), Scout does not of
 To explore a format, start by creating the corresponding explorer:
 
 ```swift
-let json = try PathExplorerFactory.make(Json.self, from: data)
+let json = try Json(data: data)
 ```
 
 Given the following Json
@@ -104,7 +104,7 @@ Note that when parsing the same file but with the Plist format, you would just h
 
 So use this
 ```swift
-let plist = try PathExplorerFactory.make(Plist.self, from: data)
+let plist = try Plist(data: data)
 ```
 to parse this file
 

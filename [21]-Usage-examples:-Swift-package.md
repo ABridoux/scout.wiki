@@ -54,6 +54,8 @@ Here are some examples
 
 try json.get("people", "Tom", "height").int // output 175
 try json.get("people", "Arnaud", "hobbies", 2).string // output "party"
+try json.get("people", PathElement.count).int // output 2
+try json.get("people", "Arnaud", "hobbies", PathElement.count).int // output 3
 
 // Updating
 // -------

@@ -5,6 +5,7 @@ Taken with all my gratitude and 💚 from [JamfKit](https://github.com/Ethenyl/J
 ## Summary ##
 
 - [Setup](#setup)
+- [Architecture](architecture)
 - [Branching Model](#branching-model)
   - [Master](#master)
   - [Develop](#develop)
@@ -25,6 +26,10 @@ Once those two steps are completed, you'll be able to start contributing to Scou
 
 We recommend the usage of the following useful tools:
 - [SwiftLint](https://github.com/realm/SwiftLint)
+
+## Architecture
+
+Before implementing a new feature, please take the time to read and understand the [Architecture](https://github.com/ABridoux/scout/wiki/%5B80%5D-Architecture) of the project. When doing so, feel free to ask questions at alexis1bridoux@gmail.com or open an issue if you think the architecture could be improved.
 
 ## Branching model ##
 

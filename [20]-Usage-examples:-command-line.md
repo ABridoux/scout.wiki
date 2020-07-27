@@ -14,7 +14,7 @@ When getting/setting/deleting a value, if a key does not exist in the path, an e
 - Adding a value to an existing key is the same as using the `set` command.
 
 ## Playground
-You can find and try examples with one file *People* using the different available formats in the [Playground folder](Playground). The folder contains an *Example commands* file so that you can see how to use the same commands to parse the different formats.
+You can find and try examples with one file *People* using the different available formats in the [Playground folder](Playground). The folder contains a *Commands.md* file so that you can see how to use the same commands to parse the different formats.
 
 ## Examples
 Given the following Json (as input stream or file with the `input` option)

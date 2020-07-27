@@ -153,7 +153,7 @@ to parse this file
 If you have modified the path explorer, you can export it to a `Data` or a `String`
 
 ```swift
-let xml = try PathExplorerFactory.make(Xml.self, from: data)
+let xml = try Xml(data: data)
 
 // do some modifications...
 

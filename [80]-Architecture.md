@@ -24,7 +24,7 @@ This protocol abstracts the usage of `PathElement` when it would be heavy to use
 
 ```swift
 // with PathElements
-let path: [PathElements] = [.key("people"), .index(2), .count]
+let path: [PathElement] = [.key("people"), .index(2), .count]
 
 // with PathElementRepresentable
 let path: [PathElementRepresentable] = ["people", 2, PathElement.count]

@@ -81,7 +81,14 @@ Target specific keys with a regular expression by enclosing it with sharp signs:
 
 `scout read "people.#Tom|Robert#.hobbies"` will output Tom and Robert hobbies
 
+##### Mixing (2.0.0 alpha 01)
+You can mix several array slicing and dictionary filter elements.
 
+`scout read "people.#Tom|Robert#[#]"` will output the count of Tom and Arnaud dictionaries
+
+`scout read "people.#.*#.hobbies[:1]"` will output Tom's and Arnaud's first two hobbies
+
+`scout read "people.#.*#.#h.*#"` will output Tom's and Arnaud's hobbies and heights
 
 <br>
 
@@ -104,6 +111,32 @@ Target specific keys with a regular expression by enclosing it with sharp signs:
 `scout delete "people.Tom.height"` will delete Tom height
 
 `scout delete "people.Tom.hobbies[0]"` will delete Tom first hobby
+
+##### Delete array slice (2.0.0 alpha 01)
+Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
+
+`scout delete "people.Arnaud.hobbies[0:1]"` or `scout delete "people.Arnaud.hobbies[:1]"` will delete Arnaud first two hobbies
+
+`scout delete "people.Arnaud.hobbies[-2:0]"`, `scout delete "people.Arnaud.hobbies[-2:]"` or `scout delete "people.Arnaud.hobbies[1:]"` will delete Arnaud last two hobbies
+
+##### Delete dictionary filter (2.0.0 alpha 01)
+Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match.
+
+`scout delete "people.Tom.#h.*#"` will delete Tom hobbies and height
+
+`scout delete "people.#Tom|Robert#.hobbies"` delete output Tom and Robert hobbies
+
+##### Delete if empty
+Use the flag `-r|--recursive` to delete an array or a dictionary key when left empty
+
+`scout delete -r "people.#.*#.hobbies[:1]"` will delete Arnaud's first two hobbies and Tom hobbies
+
+##### Mixing (2.0.0 alpha 01)
+You can mix several array slicing and dictionary filter elements.
+
+`scout delete "people.#.*#.hobbies[:1]"` will delete Tom's and Arnaud's first two hobbies
+
+`scout Delete "people.#.*#.#h.*#"` will Delete Tom's and Arnaud's hobbies and heights
 
 <br>
 

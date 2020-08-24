@@ -68,14 +68,14 @@ The command `scout` with no reading path will output the overall Json. No readin
 `scout read "people.Arnaud.hobbies[#]"` will output the count of Arnaud's hobbies: 3
 
 ##### Get array slice (2.0.0 alpha 01)
-No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
+Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
 
 `scout read "people.Arnaud.hobbies[0:1]"` or `scout read "people.Arnaud.hobbies[:1]"` will output Arnaud first two hobbies
 
 `scout read "people.Arnaud.hobbies[-2:0]"`, `scout read "people.Arnaud.hobbies[-2:]"` or `scout read "people.Arnaud.hobbies[1:]"` will output Arnaud last two hobbies
 
 ##### Get dictionary filter (2.0.0 alpha 01)
-To be validated by the regular expression, the overall key has to be a match.
+Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match.
 
 `scout read "people.Tom.#h.*#"` will output Tom hobbies and height
 

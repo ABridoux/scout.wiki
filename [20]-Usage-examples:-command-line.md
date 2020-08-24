@@ -44,11 +44,11 @@ Given the following Json (as input stream or file with the `input` option)
 ```
 
 ### Reading
-`scout "people.Tom.hobbies[0]"` will output "cooking"
+`scout read "people.Tom.hobbies[0]"` will output "cooking"
 
-`scout "people.Arnaud.height"` will output "180"
+`scout read "people.Arnaud.height"` will output "180"
 
-`scout "people.Arnaud"` will output Arnaud dictionary:
+`scout read "people.Arnaud"` will output Arnaud dictionary:
 
 ```json
 "height": 180,
@@ -63,9 +63,25 @@ Given the following Json (as input stream or file with the `input` option)
 The command `scout` with no reading path will output the overall Json. No reading path means to read the overall input stream. This is useful when you just want to enjoy the syntax highlighting feature.
 
 #### Get array or dictionary count
-`scout "people[#]"` will output the keys count in `people`: 2
+`scout read "people[#]"` will output the keys count in `people`: 2
 
-`scout "people.Arnaud.hobbies[#]"` will output the count of Arnaud's hobbies: 3
+`scout read "people.Arnaud.hobbies[#]"` will output the count of Arnaud's hobbies: 3
+
+##### Get array slice (2.0.0 alpha 01)
+No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
+
+`scout read "people.Arnaud.hobbies[0:1]"` or `scout read "people.Arnaud.hobbies[:1]"` will output Arnaud first two hobbies
+
+`scout read "people.Arnaud.hobbies[-2:0]"`, `scout read "people.Arnaud.hobbies[-2:]"` or `scout read "people.Arnaud.hobbies[1:]"` will output Arnaud last two hobbies
+
+##### Get dictionary filter (2.0.0 alpha 01)
+To be validated by the regular expression, the overall key has to be a match.
+
+`scout read "people.Tom.#h.*#"` will output Tom hobbies and height
+
+`scout read "people.#Tom|Robert#.hobbies"` will output Tom and Robert hobbies
+
+
 
 <br>
 

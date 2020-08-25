@@ -5,7 +5,7 @@
 ## Array slicing
 *read* or *delete* commands.
 - [ ] Positive range like `[1:10]`, `[1:]` and `[:10:]`
-- [ ] Negative range like `[-5:-3]`, `[-5:]`. It is not possible yet to use a negative index up to the last nth element like `[:-2]`. This should be added in the next release.
+- [ ] Negative range like `[-5:-3]`, `[-5:]`, `[:-2]`, `[-4:-2]`
 
 ##  Dictionary filtering
 *read* or *delete* commands.

@@ -68,7 +68,15 @@ The command `scout` with no reading path will output the overall Json. No readin
 `scout read "people.Arnaud.hobbies[#]"` will output the count of Arnaud's hobbies: 3
 
 ##### Get array slice (2.0.0 alpha)
-Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
+Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:].
+
+Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`. Here is a helpful figure.
+
+Given the array ["Riri", "Fifi", "Loulou", "Donald", "Daisy"], here are how negative indexes work
+```
+["Daisy", "Donald", "Loulou", "Fifi", "Riri", "Fifi", "Loulou", "Donald", "Daisy"]
+[  -4   ,    -3   ,    -2   ,   -1  ,    0  ,    1  ,    2    ,    3    ,    4   ]
+```
 
 `scout read "people.Arnaud.hobbies[0:1]"` or `scout read "people.Arnaud.hobbies[:1]"` will output Arnaud first two hobbies
 
@@ -114,6 +122,12 @@ You can mix several array slicing and dictionary filter elements.
 
 ##### Delete array slice (2.0.0 alpha)
 Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
+
+Given the array ["Riri", "Fifi", "Loulou", "Donald", "Daisy"], here are how negative indexes work.
+```
+["Daisy", "Donald", "Loulou", "Fifi", "Riri", "Fifi", "Loulou", "Donald", "Daisy"]
+[  -4   ,    -3   ,    -2   ,   -1  ,    0  ,    1  ,    2    ,    3    ,    4   ]
+```
 
 `scout delete "people.Arnaud.hobbies[0:1]"` or `scout delete "people.Arnaud.hobbies[:1]"` will delete Arnaud first two hobbies
 

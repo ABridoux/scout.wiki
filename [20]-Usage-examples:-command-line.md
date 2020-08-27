@@ -67,7 +67,25 @@ The command `scout` with no reading path will output the overall Json. No readin
 
 `scout read "people.Arnaud.hobbies[#]"` will output the count of Arnaud's hobbies: 3
 
-##### Get array slice (2.0.0 alpha)
+#### Get dictionary keys (2.0.0)
+You can get a dictionary or an array count with the `{#}` symbol. The keys are returned as an array.
+
+Get "people" dictionary keys list
+```bash
+scout read -i People.plist "people{#}"
+```
+
+Useful to iterate over a dictionary:
+
+```bash
+keys=(`scout read -i People.json ”people{#}” —csv-sep ” ”`)
+
+for key in $keys;  do
+	scout read -i People.json ”people.$key”;
+done
+```
+
+##### Get array slice (2.0.0)
 Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:].
 
 Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`. Here is a helpful figure.
@@ -87,14 +105,14 @@ Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are 
 
 `scout read "people.Arnaud.hobbies[-1:0]"`, `scout read "people.Arnaud.hobbies[-1:]"` or `scout read "people.Arnaud.hobbies[1:]"` will output Arnaud last two hobbies
 
-##### Get dictionary filter (2.0.0 alpha)
+##### Get dictionary filter (2.0.)
 Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match. Use `\#` to specify a sharp sign in the regular expression.
 
 `scout read "people.Tom.#h.*#"` will output Tom hobbies and height
 
 `scout read "people.#Tom|Robert#.hobbies"` will output Tom and Robert hobbies
 
-##### Mixing (2.0.0 alpha)
+##### Mixing (2.0.0)
 You can mix several array slicing and dictionary filter elements.
 
 `scout read "people.#Tom|Robert#[#]"` will output the count of Tom and Arnaud dictionaries
@@ -125,7 +143,7 @@ You can mix several array slicing and dictionary filter elements.
 
 `scout delete "people.Tom.hobbies[0]"` will delete Tom first hobby
 
-##### Delete array slice (2.0.0 alpha)
+##### Delete array slice (2.0.0)
 Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`
 
 Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are how negative indexes work.
@@ -143,7 +161,7 @@ Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are 
 
 `scout delete "people.Arnaud.hobbies[-1:0]"`, `scout delete "people.Arnaud.hobbies[-1:]"` or `scout delete "people.Arnaud.hobbies[1:]"` will delete Arnaud last two hobbies
 
-##### Delete dictionary filter (2.0.0 alpha)
+##### Delete dictionary filter (2.0.0)
 Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match. Use `\#` to specify a sharp sign in the regular expression.
 
 `scout delete "people.Tom.#h.*#"` will delete Tom hobbies and height

@@ -84,7 +84,7 @@ for key in $keys;  do
     scout read -i People.json "people.$key";
 done
 ```
-<br>
+
 #### Get group sample
 ##### Get array slice (2.0.0)
 Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:].
@@ -144,7 +144,7 @@ You can mix several array slicing and dictionary filter elements.
 
 `scout delete "people.Tom.hobbies[0]"` will delete Tom first hobby
 
-<br>
+
 #### Delete group sample
 ##### Delete array slice (2.0.0)
 Target a slice in an array with square brackets and a double point ':' between the bounds: [lower:upper]. No lower means 0 like [:10] and no upper means the last index like [10:]. Use a negative index for the lower bound to target the last nth elements like [-4:] to target the last 4 elements. Use negative indexes for lower and upper bounds to slice between the last nth elements like `[-4:-2]`

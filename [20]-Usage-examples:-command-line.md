@@ -81,7 +81,7 @@ Useful to iterate over a dictionary when combined with the `--csv-sep` option:
 keys=(`scout read -i People.json "people{#}" —csv-sep " "`)
 
 for key in $keys;  do
-	scout read -i People.json ”people.$key”;
+    scout read -i People.json "people.$key";
 done
 ```
 
@@ -105,7 +105,7 @@ Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are 
 
 `scout read "people.Arnaud.hobbies[-1:0]"`, `scout read "people.Arnaud.hobbies[-1:]"` or `scout read "people.Arnaud.hobbies[1:]"` will output Arnaud last two hobbies
 
-##### Get dictionary filter (2.0.)
+##### Get dictionary filter (2.0.0)
 Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match. Use `\#` to specify a sharp sign in the regular expression.
 
 `scout read "people.Tom.#h.*#"` will output Tom hobbies and height

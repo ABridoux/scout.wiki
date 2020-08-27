@@ -75,7 +75,7 @@ Get "people" dictionary keys list
 scout read -i People.plist "people{#}"
 ```
 
-Useful to iterate over a dictionary:
+Useful to iterate over a dictionary when combined with the `--csv-sep` option:
 
 ```bash
 keys=(`scout read -i People.json ”people{#}” —csv-sep ” ”`)

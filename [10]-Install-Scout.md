@@ -6,7 +6,7 @@ Use the following command.
 ```bash
 brew install ABridoux/formulae/scout
 ```
-It will **download the notarized executable** from the [latest release](https://github.com/ABridoux/scout/releases/latest/download/scout.zip). I believe that most Homebrew users do not really care about building the program themselves. If I am wrong, please let me know (by opening an [issue](https://github.com/ABridoux/scout/issues) for example). Note that you can still build the program by cloning this git as explained below.
+It will **download the notarized executable** from the [latest release](https://github.com/ABridoux/scout/releases/latest/download/scout.zip).
 
 
 #### Download
@@ -32,7 +32,7 @@ rm scout
 
 ##### Note
 - To find all scout versions, please browse the [releases](https://github.com/ABridoux/scout/releases) page.
-- When deploying a package (with a MDM for example), it might be useful to add the version to the name. To get scout latest version: simply run `scout version` to get your **installed scout version**, or ` curl --silent "https://api.github.com/repos/ABridoux/scout/releases/latest" | scout tag_name` to get the latest version **available on the Github repository**.
+- When deploying a package (with a MDM for example), it might be useful to add the version to the name. To get scout latest version: simply run `scout --version` (`scout version` version < 2.0.0)  to get your **installed scout version**, or ` curl --silent "https://api.github.com/repos/ABridoux/scout/releases/latest" | scout tag_name` to get the latest version **available on the Github repository**.
 
 #### Git
 
@@ -50,6 +50,10 @@ The program should be install in */usr/local/bin*. You can then remove the repos
 $ cd ..
 $ rm -r Scout
 ```
+
+#### Auto-completion
+You can run `scout install-completion-script` to install the script to auto-complete commands depending on your shell. After this command, you might want to run the `source` command for the changes to be effective.
+
 
 ### Swift package
 

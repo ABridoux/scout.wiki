@@ -54,7 +54,7 @@ $ rm -r Scout
 #### Auto-completion
 You can run `scout install-completion-script` to install the script to auto-complete commands depending on your shell. After this command, you might want to run the `source` command for the changes to be effective.
 
-Bash: `source ~/.bashrc`
+Bash: `source ~/.bashrc` <br />
 Zsh: `source ~/.zshrc`
 
 

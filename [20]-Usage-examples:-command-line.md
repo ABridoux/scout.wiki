@@ -78,7 +78,7 @@ scout read -i People.plist "people{#}"
 Useful to iterate over a dictionary when combined with the `--csv-sep` option:
 
 ```bash
-keys=(`scout read -i People.json "people{#}" —csv-sep " "`)
+keys=(`scout read -i People.json "people{#}" -—csv-sep " "`)
 
 for key in $keys;  do
     scout read -i People.json "people.$key";

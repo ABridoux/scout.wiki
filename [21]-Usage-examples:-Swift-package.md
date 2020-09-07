@@ -1,4 +1,7 @@
 ## Some remarks
+
+Checkout what's new in Scout 2.0.0 [here](https://www.woodys-findings.com/scout/whats-new)
+
 ### Invalid paths
 When getting/setting/deleting a value, if a key does not exist in the path, an error will be returned/thrown.
 
@@ -43,23 +46,109 @@ Given the following Json
         "tennis"
       ]
     }
+    "Suzanne": {
+      "job": "actress",
+      "movies": [
+        {
+          "title": "Tomorrow is so far",
+          "awards": "Best speech for a silent movie"
+        },
+        {
+          "title": "Yesterday will never go",
+          "awards": "Best title"
+        },
+        {
+          "title": "What about today?"
+        }
+      ]
+    }
   }
 }
 ```
 Here are some examples
 
-```swift
-// Reading
-// --------
+### Get
 
+```swift
 try json.get("people", "Tom", "height").int // output 175
 try json.get("people", "Arnaud", "hobbies", 2).string // output "party"
 try json.get("people", PathElement.count).int // output 2
 try json.get("people", "Arnaud", "hobbies", PathElement.count).int // output 3
+// new json with an array value holding Tom, Arnaud, Suzanne
+try json.get("people", PathElement.keysList)
+```
 
-// Updating
-// -------
+### Group samples
+#### Slicing an array
+When defining a `Bound`, you can use the `.first` and `.last` elements to target the first and last element when slicing. They will be resolved when the array is exposed.
 
+```swift
+let bounds = Bounds(lower: 0, upper: 1)
+// get the first two movies
+json.get("people", "Suzanne", "movies", PathElement.slice(bounds))
+
+// get the first two movies title
+json.get("people", "Suzanne", "movies", PathElement.slice(bounds), "title")
+```
+
+##### Negative bounds
+Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are how negative indexes work
+```
+["Daisy", "Donald", "Loulou", "Fifi", "Riri", "Fifi", "Loulou", "Donald", "Daisy"]
+[  -4   ,    -3   ,    -2   ,   -1  ,    0  ,    1  ,    2    ,    3    ,    4   ]
+```
+
+- `ducks[-1:]` targets ["Fifi", "Riri"]
+- `ducks[-3:-1]` targets ["Donald", "Loulou",  "Fifi"]
+- `ducks[:-2]` targets ["Riri", "Fifi", "Loulou"]
+- `ducks[1:-2]` targets ["Fifi", "Loulou"]
+
+```swift
+// get the last two movies
+try json.get("people", "Suzanne", "movies", PathElement.slice(Bounds(lower: -1, upper: .last)))
+
+// get the first two movies
+try json.get("people", "Suzanne", "movies", PathElement.slice(Bounds(lower: -2, upper: -1)))
+
+// get all the movies except the last one
+try json.get("people", "Suzanne", "movies", PathElement.slice(Bounds(lower: .first, upper: -1)))
+```
+
+#### Dictionary filter
+You can filter the keys of a dictionary with a regular expression using the `filter(:) | #expression#` element. A key is valid when its overall content is a match found by the regular expression.
+
+For example, the key "hobbies" is validated by the expression `h.*` because "hobbies" is a match. But "hobbies" is not validated by  `h.*b` because the longest match found is "hobb".
+
+```swift
+// get Tom and Arnaud hobbies
+try json.get("people", PathElement.filter("Arnaud|Tom"), "hobbies")
+
+// get all the keys starting with "h" in Tom's dictionary: height, hobbies
+try json.get("people", "Tom", PathElement.filter("h.*"))
+```
+
+#### Mixing
+You can mix array slicing and dictionary filtering.
+
+```swift
+// count of Tom and Arnaud dictionaries
+let path = Path(pathElements: "people", .filter("Tom|Arnaud"), .count)
+try json.get(path)
+
+// Tom's and Arnaud's first two hobbies
+let path = Path(pathElements: "people",
+                              .filter("Tom|Arnaud"),
+                              "hobbies",
+                              .slice(Bounds(lower: .first, upper: 1)))
+try json.get(path)
+
+// Tom and Arnaud hobbies and heights
+let path = Path(pathElements: "people", .filter("Tom|Arnaud"), .filter("h.*"))
+try json.get(path)
+```
+
+### Set
+```swift
 // will change Tom's height from 175 to 160
 try json.set("people", "Tom", "height", to: 160)
 
@@ -77,15 +166,65 @@ try json.set("people", "Arnaud", "hobbies",  1, to: "basketball")
 
 // will change Tom's age key name from #age# to #years#
 try json.set("people", "Tom", "age", keyNameTo: "years")
+```
 
-// Deleting
-// --------
+### Delete
 
+```swift
 try json.delete("people", "Tom", "height") // will delete Tom height key
+```
 
-// Adding
-// -------
+#### Delete group samples
+The group sample features mentioned for the [*read*](#group-samples) command can be used to delete several values at once.
 
+```swift
+let bounds = Bounds(lower: 0, upper: 1)
+// delete the first two movies
+json.delete("people", "Suzanne", "movies", PathElement.slice(bounds))
+
+// delete the first two movie titles
+json.delete("people", "Suzanne", "movies", PathElement.slice(bounds), "title")
+```
+
+##### Negative slicing
+Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are how negative indexes work
+```
+["Daisy", "Donald", "Loulou", "Fifi", "Riri", "Fifi", "Loulou", "Donald", "Daisy"]
+[  -4   ,    -3   ,    -2   ,   -1  ,    0  ,    1  ,    2    ,    3    ,    4   ]
+```
+
+- `ducks[-1:]` targets ["Fifi", "Riri"]
+- `ducks[-3:-1]` targets ["Donald", "Loulou",  "Fifi"]
+- `ducks[:-2]` targets ["Riri", "Fifi", "Loulou"]
+- `ducks[1:-2]` targets ["Fifi", "Loulou"]
+
+```swift
+// delete Tom and Arnaud hobbies
+json.delete("people", PathElement.filter("Arnaud|Tom")).hobbies
+
+// delete all the keys starting with "h" in Tom's dictionary: height, hobbies
+json.delete("people", "Tom", PathElement.filter("h.*"))
+
+// get all the movies except the last one
+try json.get("people", "Suzanne", "movies", PathElement.slice(Bounds(lower: .first, upper: -1)))
+```
+
+#### Delete if empty
+When an array or a dictionary is left empty because all its values have been deleted, you can specify that it should be deleted too.
+
+```swift
+let bounds = Bounds(lower: 0, upper: 1)
+// delete the hobbies key from Tom as it only has two elements
+json.delete("people", "Tom", "hobbies", PathElement.slice(bounds), deleteIfEmpty: true)
+
+// delete the key hobbies from Robert as we are deleting all its keys
+let bounds = Bounds(lower: .first, upper: .last)
+let path = Path(pathElements: "people", "Robert", "hobbies", .slice(bounds))
+json.delete(path, deleteIfEmpty: true)                     
+```
+
+### Add
+```swift
 // will add a new dictionary key named "Franklin" into "people" and insert a key named "height" into it with the value 190
 try json.add(190, at: "people", "Franklin", "height")
 
@@ -159,4 +298,34 @@ let xml = try Xml(data: data)
 
 let data = try xml.exportData()
 let string = try xml.exportString()
+```
+### CSV
+You can export an array or a dictionary of arrays as CSV, with a default (';') or custom separator.
+
+#### Export arrays
+```swift
+try json.get("people", "Suzanne", "movies").exportCSV()
+```
+
+will output
+
+```
+awards;title
+Best speech for a silent movie;Tomorrow is so far
+Best title;Yesterday will never go
+NULL;What about today?
+```
+
+#### Export a dictionary of arrays
+The first item on each line will be the key associated to the array.
+
+```swift
+let path = Path(pathElements: "people", .filter("Tom|Arnaud"), "hobbies")
+try json.get(path).exportCSV(separator: ",")
+```
+Will output
+
+```
+Tom_hobbies,cooking,guitar
+Robert_hobbies,video games,party,tennis
 ```

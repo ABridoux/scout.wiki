@@ -1,12 +1,12 @@
 ## Some remarks
 
+Checkout what's new in Scout 2.0.0 [here](https://www.woodys-findings.com/scout/whats-new)
+
 ### Colorise
-When dealing with large files (although it is not recommended to ouput large files in the terminal), colorising the ouput might bring to slowdowns. You can deactivate the colorisation with the flag `--no-color`.
+When dealing with large files (although it is not recommended to ouput large files in the terminal), colorising the ouput might bring to slowdowns. You can deactivate the colorisation with the flag `--no-color` or its shorter version `--nc`.
 
 ### Invalid paths
 When getting/setting/deleting a value, if a key does not exist in the path, an error will be returned/thrown.
-
-
 
 ### `add` command specificities
 - When adding a value, all the keys which do not exist in the path will be created. Thus, to add a dictionary or an array, you have to specify one child key. Otherwise scout will consider that it is a single value which should be added.
@@ -106,8 +106,10 @@ Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are 
 
 `scout read "people.Arnaud.hobbies[-1:0]"`, `scout read "people.Arnaud.hobbies[-1:]"` or `scout read "people.Arnaud.hobbies[1:]"` will output Arnaud last two hobbies
 
+`scout read "people.Arnaud.hobbies[:-1]"` will output all Arnaud hobbies except the last one.
+
 ##### Get dictionary filter
-Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match. Use `\#` to specify a sharp sign in the regular expression.
+Target specific keys with a regular expression by enclosing it with sharp signs: #.*device.*# to target all the keys containing the word device. To be validated by the regular expression, the overall key has to be a match. Use `\#` to specify a sharp sign in the regular expression as the expression is enclosed with sharp signs.
 
 `scout read "people.Tom.#h.*#"` will output Tom hobbies and height
 
@@ -176,7 +178,7 @@ Use the flag `-r|--recursive` to delete an array or a dictionary key when left e
 
 `scout delete -r "people.#.*#.hobbies[:1]"` will delete Arnaud's first two hobbies and Tom hobbies
 
-##### Mixing (2.0.0 alpha)
+##### Mixing
 You can mix several array slicing and dictionary filter elements.
 
 `scout delete "people.#.*#.hobbies[:1]"` will delete Tom's and Arnaud's first two hobbies
@@ -221,7 +223,7 @@ The command
 scout set \
 "people.Tom.height"=190 \
 "people.Arnaud.hobbies[1]"=football \
--i People.json -v
+-i People.json
 ```
 will output the modified data in the console.
 
@@ -256,3 +258,34 @@ Useful for Plist
 `<value>`<br>
 Example: `scout set "path=<valueToConvertToInteger>"`<br>
 Useful for Plist
+
+## Export
+You can write the content of the data inside a new file using the `--output | -o` option. The `--modify | -m` option act as an input/output option to read and write in the same file.
+
+### Export CSV
+You can output an array or a dictionary of arrays as CSV, with the default separator ';' or a custom one.
+
+#### Export an array
+```bash
+scout read -i People.json "people.Suzanne.movies" --csv
+```
+will output
+
+```
+awards;title
+Best speech for a silent movie;Tomorrow is so far
+Best title;Yesterday will never go
+NULL;What about today?
+````
+#### Export a dictionary of arrays
+In this case, the first element of each line is the name of the key associated to the array.
+
+```bash
+scout read -i People.json "people.#Tom|Robert#.hobbies" --csv
+```
+
+will output
+```bash
+Tom_hobbies;cooking;guitar
+Robert_hobbies;video games;party;tennis
+```

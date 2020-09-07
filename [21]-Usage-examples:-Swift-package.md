@@ -1,6 +1,6 @@
 ## Some remarks
 
-Checkout what's new in Scout 2.0.0 [here](https://www.woodys-findings.com/scout/whats-new)
+Checkout what's new in Scout 2.0.0 [here](https://www.woodys-findings.com/scout/whats-new).
 
 ### Invalid paths
 When getting/setting/deleting a value, if a key does not exist in the path, an error will be returned/thrown.
@@ -72,7 +72,7 @@ Here are some examples
 ```swift
 try json.get("people", "Tom", "height").int // output 175
 try json.get("people", "Arnaud", "hobbies", 2).string // output "party"
-try json.get("people", PathElement.count).int // output 2
+try json.get("people", PathElement.count).int // output 3
 try json.get("people", "Arnaud", "hobbies", PathElement.count).int // output 3
 // new json with an array value holding Tom, Arnaud, Suzanne
 try json.get("people", PathElement.keysList)

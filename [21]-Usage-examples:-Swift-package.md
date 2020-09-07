@@ -17,6 +17,9 @@ The type of a value is automatically inferred when setting or adding a key value
 
 Unlike [SwiftyJson](https://github.com/SwiftyJSON/SwiftyJSON), Scout does not offer the `subscript` methods. As those methods do not allow today to throw an error, using them implies to find sometimes strange ways to return value when the key is missing.
 
+## Path
+You can instantiate a `Path` programmatically with the `init(:)` or `init(pathElements:)` but also with a string representing a path with `init(from: separator:)`. The latter one allows to make a path from a string like "first_key.second_key[index][#]". Note that you can choose a custom separator rather than the dot `.`. This is the `init` function used to instantiate paths from the command-line interface.
+
 ## Examples
 To explore a format, start by creating the corresponding explorer:
 
@@ -328,4 +331,15 @@ Will output
 ```
 Tom_hobbies,cooking,guitar
 Robert_hobbies,video games,party,tennis
+```
+
+### Folding
+You can fold a `PathExplorer` before displaying it for a clearer overview. This feature modifies the `PathExplorer` so it is to be used only for output purposes.
+
+`pathExplorer.fold(upTo:)` will replace the arrays and dictionaries at the given level with a `~~SCOUT_FOLDING~~` unique value (and a `Folded` key name for dictionaries). Then the call of `pathExplorer.exportString()` or `pathExplorer.description` will replace those marks with a "..." string.
+
+```swift
+var foldedPlist = plist // copy the plist if the data should be kept
+foldedPlist.fold(upTo: 2) //insert the ~~SCOUT_FOLDED~~ marks
+print(foldedPlist.description) // display a folded plist
 ```

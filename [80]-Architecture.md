@@ -4,7 +4,7 @@ You can find 4 folders inside *Sources* → *Scout*: _Constants_ holds the const
 
 ### KeyType
 
-This file contains phantom types of the possible types a value can have in a data format: `string`, `int`, `real`, `bool` and `automatic` (which is used to automatically infer the type from the previously mentioned ones). Do note that not all those types are used in all data format. For example, JSON does not care about `real` or `int`n and XML only uses `string` values.
+This file contains phantom types of the possible types a value can have in a data format: `string`, `int`, `real`, `bool` and `automatic` (which is used to automatically infer the type from the previously mentioned ones). Do note that not all those types are used in all data format. For example, JSON does not care about `real` or `int` and XML only uses `string` values.
 
 Those phantom types are defined with a specific type from Foundation, which conforms to `KeyAllowedType` to enforce the usage of specific types inside the library.
 

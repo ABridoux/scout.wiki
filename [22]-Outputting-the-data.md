@@ -1,8 +1,6 @@
 When reading or modifying data, you can choose to output it using several options.
 
 ## Exporting as the same format
-### Command line
-The `read` command already output the value, but to see the modified data with the other commands, specify the `v|--verbose` flag
 
 ## Prevent highlighting
 ### Command line

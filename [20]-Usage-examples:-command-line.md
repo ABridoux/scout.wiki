@@ -94,9 +94,9 @@ Use a negative index for the lower bound to target the last nth elements like [-
 Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are how negative indexes work
 ```
 ["Riri", "Fifi", "Loulou", "Donald", "Daisy"]
-[  0  ,    1  ,    2    ,    3    ,    4   ]
+[  0   ,   1   ,    2    ,    3    ,    4   ]
 
-[ -4  ,   -3  ,   -2    ,   -1    ,        ]
+[ -4   ,  -3   ,   -2    ,   -1    ,        ]
 
 ```
 
@@ -158,9 +158,9 @@ Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are 
 
 ```
 ["Riri", "Fifi", "Loulou", "Donald", "Daisy"]
-[  0  ,    1  ,    2    ,    3    ,    4   ]
+[  0   ,   1   ,    2    ,    3    ,    4   ]
 
-[ -4  ,   -3  ,   -2    ,   -1    ,        ]
+[ -4   ,  -3   ,   -2    ,   -1    ,        ]
 
 ```
 

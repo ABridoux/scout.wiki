@@ -1,6 +1,6 @@
 ## Some remarks
 
-Checkout what's new in Scout 2.0.0 [here](https://www.woodys-findings.com/scout/whats-new).
+Checkout what's new in Scout 2.0.0 [here](https://www.woodys-findings.com/scout/news-2.0.0).
 
 ### Colorise
 When dealing with large files (although it is not recommended to ouput large files in the terminal), colorising the ouput might bring to slowdowns. You can deactivate the colorisation with the flag `--no-color` or its shorter version `--nc`.

@@ -1,4 +1,4 @@
-Script examples with Scout `3.0.0-beta01` using the *People* files.
+Script examples with Scout `3.0.0-beta01` using the *People* files available in the [Playground folder](https://github.com/ABridoux/scout/tree/develop/Playground) (develop branch).
 
 Print all the (path/single value) pairs in the data.
 

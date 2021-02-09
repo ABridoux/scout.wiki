@@ -93,12 +93,15 @@ json.get("people", "Suzanne", "movies", PathElement.slice(bounds), "title")
 ##### Negative bounds
 Given the array `ducks=["Riri", "Fifi", "Loulou", "Donald", "Daisy"]`, here are how negative indexes work
 ```
-["Daisy", "Donald", "Loulou", "Fifi", "Riri", "Fifi", "Loulou", "Donald", "Daisy"]
-[  -4   ,    -3   ,    -2   ,   -1  ,    0  ,    1  ,    2    ,    3    ,    4   ]
+["Riri", "Fifi", "Loulou", "Donald", "Daisy"]
+[  0   ,   1   ,    2    ,    3    ,    4   ]
+
+[ -4   ,  -3   ,   -2    ,   -1    ,        ]
+
 ```
 
-- `ducks[-1:]` targets ["Fifi", "Riri"]
-- `ducks[-3:-1]` targets ["Donald", "Loulou",  "Fifi"]
+- `ducks[-1:]` targets ["Donald", "Daisy"]
+- `ducks[-3:-1]` targets ["Fifi", "Loulou",  "Donald"]
 - `ducks[:-2]` targets ["Riri", "Fifi", "Loulou"]
 - `ducks[1:-2]` targets ["Fifi", "Loulou"]
 

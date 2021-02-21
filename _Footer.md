@@ -1,1 +1,0 @@
-Curent version: 2.0.0 - Checkout what's new [here](https://www.woodys-findings.com/scout/news-2.0.0).

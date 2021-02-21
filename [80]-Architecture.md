@@ -56,8 +56,8 @@ The _String+Jaro-Winkler_ file holds the implementation of the [Jaro-Winkler](ht
 
 ```swift
 extension String {
-  public func jaroWinklerDistanceFrom(_ string: String) -> Double
+ func jaroWinklerDistanceFrom(_ string: String) -> Double
   
-  public func bestJaroWinklerMatchIn(propositions: Set<String>) -> String?
+ func bestJaroWinklerMatchIn(propositions: Set<String>) -> String?
 }
 ```

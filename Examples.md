@@ -322,8 +322,9 @@ scout paths -i People.plist -f plist
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert
+
+```
+Robert
 Robert.age
 Robert.height
 Robert.hobbies
@@ -356,8 +357,8 @@ Tom.age
 Tom.height
 Tom.hobbies
 Tom.hobbies[0]
-Tom.hobbies[1]</code>
-</pre>
+Tom.hobbies[1]
+```
 </details>
 
 ### Target Single or Group Values
@@ -368,8 +369,9 @@ scout paths -i People.xml -f xml --single
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.age
+
+```
+Robert.age
 Robert.height
 Robert.hobbies[0]
 Robert.hobbies[1]
@@ -390,8 +392,8 @@ Suzanne.movies[2].title
 Tom.age
 Tom.height
 Tom.hobbies[0]
-Tom.hobbies[1]</code>
-</pre>
+Tom.hobbies[1]
+```
 </details>
 
 List all the paths leading to group values in the file People.xml.
@@ -401,8 +403,9 @@ scout paths -i People.xml -f xml --group
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert
+
+```
+Robert
 Robert.hobbies
 Robert.running_records
 Robert.running_records[0]
@@ -413,8 +416,9 @@ Suzanne.movies[0]
 Suzanne.movies[1]
 Suzanne.movies[2]
 Tom
-Tom.hobbies</code>
-</pre>
+Tom.hobbies
+```
+
 </details>
 
 ### Initial Path
@@ -425,8 +429,9 @@ scout paths "Robert" -i People.yml -f xml
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.age
+
+```
+Robert.age
 Robert.height
 Robert.hobbies
 Robert.hobbies[0]
@@ -441,8 +446,9 @@ Robert.running_records[0][3]
 Robert.running_records[1]
 Robert.running_records[1][0]
 Robert.running_records[1][1]
-Robert.running_records[1][2]</code>
-</pre>
+Robert.running_records[1][2]
+```
+
 </details>
 
 List all the paths in the file People.yml in Robert and Tom dictionary.
@@ -453,8 +459,9 @@ scout paths -i People.yml -f yaml "#Robert|Tom#"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert
+
+```
+Robert
 Robert.age
 Robert.height
 Robert.hobbies
@@ -476,8 +483,9 @@ Tom.age
 Tom.height
 Tom.hobbies
 Tom.hobbies[0]
-Tom.hobbies[1]</code>
-</pre>
+Tom.hobbies[1]
+```
+
 </details>
 
 List all the paths leading to Suzanne's movies titles in the file People.yml.
@@ -487,12 +495,13 @@ scout paths -i People.yml -f yaml "Suzanne.movies[:].title"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>
+
+```
 Suzanne.movies[0].title
 Suzanne.movies[1].title
-Suzanne.movies[2].title</code>
-</pre>
+Suzanne.movies[2].title
+```
+
 </details>
 
 ### Filter the Keys
@@ -503,15 +512,17 @@ scout paths -i People.json -f json -k "hobbies"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.hobbies
+
+```
+Robert.hobbies
 Robert.hobbies[0]
 Robert.hobbies[1]
 Robert.hobbies[2]
 Tom.hobbies
 Tom.hobbies[0]
-Tom.hobbies[1]</code>
-</pre>
+Tom.hobbies[1]
+```
+
 </details>
 
 List all the paths leading to a key starting with "h" in the file People.json.
@@ -521,8 +532,9 @@ scout paths -i People.json -f json-k "h.*"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.height
+
+```
+Robert.height
 Robert.hobbies
 Robert.hobbies[0]
 Robert.hobbies[1]
@@ -530,8 +542,9 @@ Robert.hobbies[2]
 Tom.height
 Tom.hobbies
 Tom.hobbies[0]
-Tom.hobbies[1]</code>
-</pre>
+Tom.hobbies[1]
+```
+
 </details>
 
 ### Filter the Values
@@ -542,8 +555,9 @@ scout paths -i People.plist -f plist -v "value < 70"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.age
+
+```
+Robert.age
 Robert.running_records[0][0]
 Robert.running_records[0][1]
 Robert.running_records[0][2]
@@ -551,8 +565,9 @@ Robert.running_records[0][3]
 Robert.running_records[1][0]
 Robert.running_records[1][1]
 Robert.running_records[1][2]
-Tom.age</code>
-</pre>
+Tom.age
+```
+
 </details>
 
 List the paths whose value is greater than or equal to 20 and lesser than 70.
@@ -562,10 +577,12 @@ scout paths -i People.plist -f plist -v "value >= 20 && value < 70"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.age
-Tom.age</code>
-</pre>
+
+```
+Robert.age
+Tom.age
+```
+
 </details>
 
 
@@ -576,9 +593,11 @@ scout paths -i People.json -f json -v "value hasPrefix 'guit'"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Tom.hobbies[1]</code>
-</pre>
+
+```
+Tom.hobbies[1]
+```
+
 </details>
 
 List the paths whose value starts with "guit" or are greater than 20 (case sensitive).
@@ -588,13 +607,15 @@ scout paths -i People.json -f json -v "value hasPrefix 'guit'" -v "value > 20"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.age
+
+```
+Robert.age
 Robert.height
 Tom.age
 Tom.height
-Tom.hobbies[1]</code>
-</pre>
+Tom.hobbies[1]
+```
+
 </details>
 
 ### Mixing Up
@@ -605,9 +626,10 @@ scout paths -i People.yml -f yaml "Robert.hobbies" -v "value contains 'games'"
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.hobbies[0]</code>
-</pre>
+
+```
+Robert.hobbies[0]
+```
 </details>
 
 List paths leading to Robert or Tom hobbies array (group values).
@@ -617,10 +639,12 @@ scout paths -i People.yml -f yaml "#Tom|Robert#" -k "ho.*" --group
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Robert.hobbies
-Tom.hobbies</code>
-</pre>
+
+```
+Robert.hobbies
+Tom.hobbies
+```
+
 </details>
 
 List paths leading to Suzanne's movies titles that contains the word "today".
@@ -630,7 +654,9 @@ scout paths -i People.json -f json "Suzanne.movies[:].title" -v "value contains 
 
 <details>
 <summary>Output</summary>
-<pre>
-<code>Suzanne.movies[2].title</code>
-</pre>
+
+```
+Suzanne.movies[2].title
+```
+
 </details>

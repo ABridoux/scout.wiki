@@ -4,11 +4,10 @@ Scout is a Swift library and a command-line tool to read and modify values in da
 
 The current supported formats are:
 
-JSON
-Plist
-XML
-YAML
-The current version is  4.1.0.
+- JSON
+- Plist
+- XML
+- YAML
 
 ## Main Features
 

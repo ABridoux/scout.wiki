@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Path]]
+- [[Paths]]
 - [[Read]]
 - [[Set]]
 - [[Delete]]

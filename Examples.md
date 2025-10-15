@@ -55,41 +55,43 @@ Use these commands with the People files in the [Playground](https://github.com/
 
 ## Read
 
-Output Tom's height: 175
+❖ Output Tom's height: 175.
 ```bash
 scout read "Tom.height" -i People.json -f json
 ```
 
-Output Tom's first hobby: cooking
+❖ Output Tom's first hobby: cooking.
 ```bash
 scout read "Tom.hobbies[0]" -i People.xml -f xml
 ```
 
-Output Tom's last hobby: guitar
+❖ Output Tom's last hobby: guitar.
 ```bash
 scout read "Tom.hobbies[-1]" -i People.xml -f xml
 ```
 
-Output Suzanne first movie title: Tomorrow is so far
+❖ Output Suzanne first movie title: Tomorrow is so far.
 ```bash
 scout read "Suzanne.movies[0].title" -i People.yml -f yaml
 ```
 
-Output Suzanne second movie title from the end: "Yesterday will never go"
+❖ Output Suzanne second movie title from the end: "Yesterday will never go".
 ```bash
 scout read "Suzanne.movies[-2].title" -i People.yml -f yaml
 ```
 
-Output Robert running records second record first value: 9
+❖ Output Robert running records second record first value: 9.
 ```bash
 scout read "Robert.running_records[1][0]" -i People.json -f json
 ```
 
-The following:
+❖ Output Tom dictionary.
 ```bash
 scout read "Tom" -i People.json -f json
 ```
-outputs Tom dictionary:
+<details>
+<summary><Output></summary>
+
 ```json
 {
   "age" : 68,
@@ -100,16 +102,17 @@ outputs Tom dictionary:
   "height" : 175
 }
 ```
+</detail>
 
 ### Get Dictionary or Array Count
 Get a dictionary or an array count with the `[#]` symbol.
 
-Get people count: 3
+❖ Get people count: 3.
 ```bash
 scout read "[#]" -i People.plist
 ```
 
-Get Suzanne's movies count: 3
+❖ Get Suzanne's movies count: 3.
 ```bash
 scout read "Suzanne.movies[#]" -i People.xml -f xml
 ```
@@ -117,12 +120,12 @@ scout read "Suzanne.movies[#]" -i People.xml -f xml
 ### Get a Dictionary Keys
 You can list a dictionary's keys with the `{#}` symbol. The keys are returned as an array.
 
-Get Tom dictionary keys list
+❖ Get Tom dictionary keys list.
 ```bash
 scout read -i People.yml -f yaml "Tom{#}"
 ```
 
-Useful to iterate over a dictionary with the --csv-sep export option:
+Useful to iterate over a dictionary with the `--csv-sep` export option:
 ```bash
 keys=(`scout read -i People.json -f json "Tom{#}" —csv-sep " "`)
 
@@ -134,51 +137,50 @@ done
 ### Get a Group Sample
 #### Array Slicing
 
-Get Robert first two hobbies
+❖ Get Robert first two hobbies.
 ```bash
 scout read -i People.json -f json "Robert.hobbies[:1]"
 ```
 
-Get Robert last two hobbies
+❖ Get Robert last two hobbies.
 ```bash
-scout read -i People.yml -f yaml "Robert.hobbies[-2:]"
+scout read -i People.yml -f yaml "Robert.hobbies[-2:]".
 ```
 
-Get Suzanne movies titles
+❖ Get Suzanne movies titles
 ```bash
 scout read -i People.plist -f plist "Suzanne.movies[:].title"
 ```
 
 #### Dictionary Filtering
-Get Tom keys beginning by "h"
+❖ Get Tom keys beginning by "h".
 ```bash
 scout read -i People.json -f json "Tom.#h.*#"
 ```
 
-Get Tom and Robert hobbies
+❖ Get Tom and Robert hobbies.
 ```bash
 scout read -i People.xml -f xml "#Tom|Robert#.hobbies"
 ```
 
 #### Mixing Slicing and Filtering
-Get Tom and Robert first two hobbies
+❖ Get Tom and Robert first two hobbies.
 ```bash
 scout read -i People.yml -f yaml "#Tom|Robert#.hobbies[:1]"
 ```
 
 ## Set
-
-Set Robert age to: 60
+❖ Set Robert age to: 60.
 ```bash
 scout set "Robert.age=60" -i People.plist -f plist
 ```
 
-Set Suzanne second movie title to: "Never gonna die"
+❖ Set Suzanne second movie title to: "Never gonna die".
 ```bash
 scout set "Suzanne.movies[1].title"="Never gonna die" -i People.yml -f yaml
 ```
 
-Set Tom last hobby to "play music". Set Suzanne job to: comedian.
+❖ Set Tom last hobby to "play music". Set Suzanne job to: comedian.
 ```bash
 scout set \
 "Tom.hobbies[-1]=play music" \
@@ -186,33 +188,33 @@ scout set \
 -I People.plist
 ```
 
-Set Robert running records first record third value to: 15
+❖ Set Robert running records first record third value to: 15.
 ```bash
 scout set "Robert.running_records[0][2]=15" -i People.xml -f xml
 ```
 
-Set Tom height to the String value: 165
+❖ Set Tom height to the String value: 165.
 ```bash
 scout set "Tom.height=/165/" -i People.json -f json
 ```
 
-Set Tom height to the Real value: 165 (only useful for Plist files)
+❖ Set Tom height to the Real value: 165 (only useful for Plist files).
 ```bash
 scout set "Tom.height=~165~" -i People.plist -f plist
 ```
 
-Set Tom height key name to "centimeters
+❖ Set Tom height key name to "centimeters
 ```bash
 scout set "Tom.height=#centimeters#" -i People.json  -f json
 ```
 
 ## Delete
-Delete Robert second hobby: party
+❖ Delete Robert second hobby: party.
 ```bash
 scout delete "Robert.hobbies[1]" -i People.xml -f xml
 ```
 
-Delete Tom last hobby and Suzanne second movie awards
+❖ Delete Tom last hobby and Suzanne second movie awards.
 ```bash
 scout delete \
 "Tom.hobbies[-1]" \
@@ -220,74 +222,73 @@ scout delete \
 -I People.json
 ```
 
-Delete Robert hobbies array
+❖ Delete Robert hobbies array.
 ```bash
 scout delete "Robert.hobbies" -i People.yml -f yaml
 ```
 
 
-Delete all Tom hobbies and recursively the hobbies array
+❖ Delete all Tom hobbies and recursively the hobbies array.
 ```bash
 scout delete "Tom.hobbies[:]" -ir People.yml -f yaml
 ```
 
 ### Delete a Group Sample
 #### Array Slicing
-Delete Robert first two hobbies
+❖ Delete Robert first two hobbies.
 ```
 scout delete -i People.json -f json "Robert.hobbies[:1]"
 ```
 
-Delete Robert last two hobbies
+❖ Delete Robert last two hobbies.
 ```bash
 scout delete -i People.xml -f xml "Robert.hobbies[-2:]"
 ```
 
-Delete Suzanne movies titles
+❖ Delete Suzanne movies titles.
 ```bash
 scout delete -i People.plist -f plist "Suzanne.movies[:].title"
 ```
 
-Delete Suzanne movies titles and remove the last movie element as it only as a "title" key with the -r|--recursive flag
+❖ Delete Suzanne movies titles and remove the last movie element as it only as a "title" key with the `-r|--recursive` flag.
 ```bash
 scout delete -ir People.plist "Suzanne.movies[:].title"
 ```
 
 #### Dictionary Filtering
-Delete Tom keys beginning by "h"
+❖ Delete Tom keys beginning by "h"
 ```bash
 scout delete -i People.xml -f xml "Tom.#h.*#"
 ```
 
-Delete Tom and Robert hobbies
+❖ Delete Tom and Robert hobbies.
 ```bash
 scout delete -i People.plis -f plist "#Tom|Robert#.hobbies"
 ```
 
 #### Mixing Slicing and Filtering
-Delete Tom and Robert first two hobbies
+❖ Delete Tom and Robert first two hobbies.
 ```bash
 scout delete -i People.json -f json "#Tom|Robert#.hobbies[:1]"
 ```
 
-Delete Tom and Robert first two hobbies and Tom hobbies key recursively
+❖ Delete Tom and Robert first two hobbies and Tom hobbies key recursively
 ```bash
 scout delete -ir People.json -f json "#Tom|Robert#.hobbies[:1]"
 ```
 
 ## Add
-
-Add a surname for Robert: Bob
+❖ Add a surname for Robert: Bob.
 ```bash
 scout add "Robert.surname"=Bob -i People.xml -f xml
 ```
 
-Add a movie to Suzanne's movies with the title: "Never gonna die"
+❖ Add a movie to Suzanne's movies with the title: "Never gonna die".
 ```bash
 scout add "Suzanne.movies[#].title"="Never gonna die" -I People.json
 ```
 
-Add a new surname for Robert: Bob. Add a new hobby for Tom at the end of the hobbies array: sleeping.
+❖ Add a new surname for Robert: Bob. Add a new hobby for Tom at the end of the hobbies array: sleeping.
 ```bash
 scout add \
 "Robert.surname=Bob" \
@@ -295,12 +296,12 @@ scout add \
 -i People.plist -f plist
 ```
 
-Add a new value at the end of the array to Robert running records second record
+❖ Add a new value at the end of the array to Robert running records second record.
 ```bash
 scout add "Robert.running_records[1][#]"=20 -I People.yml
 ```
 
-Add a new record to Robert running records and add a new value into it: 15
+❖ Add a new record to Robert running records and add a new value into it: 15.
 ```bash
 scout add \
 "Robert.running_records[#]=[]" \
@@ -308,14 +309,14 @@ scout add \
 -i People.json -f json
 ```
 
-Add a new String value at the end the array to Robert running records first record
+❖ Add a new String value at the end the array to Robert running records first record.
 ```bash
 scout add "Robert.running_records[0][#]=/15/" -i People.plist -f plist
 ```
 
 ## List Paths
 
-List all the paths in the file People.plist.
+❖ List all the paths in the file People.plist.
 ```bash
 scout paths -i People.plist -f plist
 ```
@@ -362,7 +363,7 @@ Tom.hobbies[1]
 </details>
 
 ### Target Single or Group Values
-List all the paths leading to single values in the file People.xml.
+❖ List all the paths leading to single values in the file People.xml.
 ```bash
 scout paths -i People.xml -f xml --single
 ```
@@ -396,7 +397,7 @@ Tom.hobbies[1]
 ```
 </details>
 
-List all the paths leading to group values in the file People.xml.
+❖ List all the paths leading to group values in the file People.xml.
 ```bash
 scout paths -i People.xml -f xml --group
 ```
@@ -422,7 +423,7 @@ Tom.hobbies
 </details>
 
 ### Initial Path
-List all the paths in the file People.yml in Robert dictionary.
+❖ List all the paths in the file People.yml in Robert dictionary.
 ```bash
 scout paths "Robert" -i People.yml -f xml
 ```
@@ -451,7 +452,7 @@ Robert.running_records[1][2]
 
 </details>
 
-List all the paths in the file People.yml in Robert and Tom dictionary.
+❖ List all the paths in the file People.yml in Robert and Tom dictionary.
 
 ```bash
 scout paths -i People.yml -f yaml "#Robert|Tom#"
@@ -488,7 +489,7 @@ Tom.hobbies[1]
 
 </details>
 
-List all the paths leading to Suzanne's movies titles in the file People.yml.
+❖ List all the paths leading to Suzanne's movies titles in the file People.yml.
 ```bash
 scout paths -i People.yml -f yaml "Suzanne.movies[:].title"
 ```
@@ -505,7 +506,7 @@ Suzanne.movies[2].title
 </details>
 
 ### Filter the Keys
-List all the paths leading to a key "hobbies" in the file People.json.
+❖ List all the paths leading to a key "hobbies" in the file People.json.
 ```bash
 scout paths -i People.json -f json -k "hobbies"
 ```
@@ -525,7 +526,7 @@ Tom.hobbies[1]
 
 </details>
 
-List all the paths leading to a key starting with "h" in the file People.json.
+❖ List all the paths leading to a key starting with "h" in the file People.json.
 ```bash
 scout paths -i People.json -f json-k "h.*"
 ```
@@ -548,7 +549,7 @@ Tom.hobbies[1]
 </details>
 
 ### Filter the Values
-List the paths whose value is below 70.
+❖ List the paths whose value is below 70.
 ```bash
 scout paths -i People.plist -f plist -v "value < 70"
 ```
@@ -570,7 +571,7 @@ Tom.age
 
 </details>
 
-List the paths whose value is greater than or equal to 20 and lesser than 70.
+❖ List the paths whose value is greater than or equal to 20 and lesser than 70.
 ```bash
 scout paths -i People.plist -f plist -v "value >= 20 && value < 70"
 ```
@@ -586,7 +587,7 @@ Tom.age
 </details>
 
 
-List the paths whose value starts with "guit" (case sensitive).
+❖ List the paths whose value starts with "guit" (case sensitive).
 ```bash
 scout paths -i People.json -f json -v "value hasPrefix 'guit'"
 ```
@@ -600,7 +601,7 @@ Tom.hobbies[1]
 
 </details>
 
-List the paths whose value starts with "guit" or are greater than 20 (case sensitive).
+❖ List the paths whose value starts with "guit" or are greater than 20 (case sensitive).
 ```bash
 scout paths -i People.json -f json -v "value hasPrefix 'guit'" -v "value > 20"
 ```
@@ -619,7 +620,7 @@ Tom.hobbies[1]
 </details>
 
 ### Mixing Up
-List paths leading to Robert hobbies that contain the word "game".
+❖ List paths leading to Robert hobbies that contain the word "game".
 ```bash
 scout paths -i People.yml -f yaml "Robert.hobbies" -v "value contains 'games'"
 ```
@@ -632,7 +633,7 @@ Robert.hobbies[0]
 ```
 </details>
 
-List paths leading to Robert or Tom hobbies array (group values).
+❖ List paths leading to Robert or Tom hobbies array (group values).
 ```bash
 scout paths -i People.yml -f yaml "#Tom|Robert#" -k "ho.*" --group
 ```
@@ -647,7 +648,7 @@ Tom.hobbies
 
 </details>
 
-List paths leading to Suzanne's movies titles that contains the word "today".
+❖ List paths leading to Suzanne's movies titles that contains the word "today".
 ```bash
 scout paths -i People.json -f json "Suzanne.movies[:].title" -v "value contains 'today'"
 ```

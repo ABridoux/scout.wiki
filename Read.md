@@ -87,63 +87,7 @@ will output
 }
 ```
 
-## Common
-If the [path](https://github.com/ABridoux/scout/wiki/Paths) is invalid, the command will return/throw an error with a proper message. A path can be invalid for several reasons. For instance:
-
-- A given key does not exist in a dictionary.
-- An index is greater than an array element's count.
-- A special element is not used properly.
-
-For instance the following command will return an error because the key "score" does not exist in Tom's dictionary.
-```bash
-scout read "Tom.score"
-```
-
-When that's possible, the program will display a message to offer another possible key name. For instance the command
-```bash
-scout read "Tom.heiht"
-```
-will return an error but will also inform that the key 'height' is close to the 'heiht' word.
-
-## Array Subscripting
-It's possible to access an element in an array by specifying its index.
-When the index is negative, this targets an element starting from the end of the array.
-This table gives an example with an example 'ducks' array composed of 5 strings.
-
-<details>
-<summary>'ducks' array</summary>
-
-```json
-[
-  "Riri",
-  "Fifi",
-  "Loulou",
-  "Donald",
-  "Daisy"
-]
-```
-</details>
-
-| "Riri" | "Fifi" | "Loulou" | "Donald" | "Daisy" |
-| :----: | :----: | :------: | :------: | :-----: |
-| 0 | 1 | 2 | 3 | 4 | 5 |
-| -5 | -4 | -3 | -2 | -1 |
-
-- `ducks[1]` targets "Fifi"
-- `ducks[-2]` targets "Donald"
-
-❖ Targets Robert's second hobby.
-```bash
-scout read "Robert.hobbies[1]"
-```
-
-❖ Targets Robert's last hobby.
-```bash
-scout read "Robert.hobbies[-1]"
-```
-
-## Read Command Specificities
-### Count
+## Count
 It's possible to get a dictionary or an array count with the count `[#]` symbol.
 
 ❖ Get Robert hobbies count.
@@ -156,7 +100,7 @@ scout read "Robert.hobbies[#]"
 scout read "[#]"
 ```
 
-### Keys Symbols
+## Keys Symbols
 List the keys of a dictionary with the keys list `{#}` symbol.
 
 ❖ Get the keys of the Suzanne's dictionary.
@@ -213,7 +157,7 @@ scout read "Suzanne.movies[:].title"
 ```
 </details>
 
-### Keys Filtering
+## Keys Filtering
 It's possible to target specific keys in a dictionary with a regular expression.
 When a dictionary is filtered, it's possible to continue the path with a next element that elements in the slice have in common.
 If the provided regular expression is invalid, an error will be thrown/returned.
@@ -253,7 +197,7 @@ scout read "#Tom|Robert#.hobbies[0]"
 ```
 </details>
 
-### Mixing
+## Mixing
 It's possible to mix the array slicing and dictionary filtering features.
 
 ❖ Get Tom and Robert first two hobbies.
@@ -274,7 +218,7 @@ It's possible to mix the array slicing and dictionary filtering features.
 ```
 </details>
 
-### Zsh Arrays
+## Zsh Arrays
 Scout allows to read a Zsh array directly from an array or dictionary.
 To get a 1-dimension array from the data, the option `—export|-e` can be used with the array option and by enclosing the result with brackets.
 
@@ -289,7 +233,7 @@ declare -A movie=("${(@f)$(scout read -i People.json -f json "Suzanne.movies[0]"
 echo $movie[title] # Tomorrow is so far
 ```
 
-### XML Attributes
+## XML Attributes
 When working with XML and the read features, Scout will allow to read an attribute with a key element from `4.0.0`.
 
 For instance with the following XML.

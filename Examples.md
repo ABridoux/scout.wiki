@@ -90,7 +90,7 @@ scout read "Robert.running_records[1][0]" -i People.json -f json
 scout read "Tom" -i People.json -f json
 ```
 <details>
-<summary><Output></summary>
+<summary>Output</summary>
 
 ```json
 {

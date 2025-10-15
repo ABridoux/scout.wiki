@@ -78,6 +78,7 @@ scout delete -i People.json -f json "Tom.height"
 The command can delete a group value if it is left empty. For instance when an array has no more elements.
 
 The `-r|--recursive` option has to be specified.
+
 ❖ Delete Tom's 2 hobbies and recursively deletes the Tom's hobbies array (the higher elements have to be deleted first).
 ```bash
 scout delete -r "Tom.hobbies[1]" "Tom.hobbies[0]"

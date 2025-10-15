@@ -248,10 +248,10 @@ It’s possible to read the score value.
 
 ❖ The following will output 20.
 ```bash
-scout read -i File.json -f json "Tom.score"
+scout read -I Tom.xml -f xml "Tom.score"
 ```
 
 ❖ When the following will output 68.
 ```bash
-scout read -i File.json -f json "Tom.[1]"
+scout read -I Tom.xml -f xml "Tom.[1]"
 ```

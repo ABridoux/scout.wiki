@@ -3,7 +3,6 @@
 - [[Examples]]
 ***
 - [[Paths]]
-***
 - [[Read]]
 - [[Set]]
 - [[Delete]]

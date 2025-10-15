@@ -66,7 +66,9 @@ Use the option `-i|--input` to specify a file as input. Otherwise Scout can read
 ```bash
 scout read -i People.json -f json "Tom.height"
 ```
-In the next examples, the option `-i People.json -f json` will be **implicitly specified**.
+
+> [!Important]
+> In the next examples, the option `-i People.json -f json` will be implicitly specified.
 
 ## Get a Group Value
 ❖ Read Tom's dictionary.

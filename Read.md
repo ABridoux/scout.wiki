@@ -59,7 +59,7 @@ The examples on this page will refer to the JSON file "People.json" that can be 
 
 </details>
 
-## Basic
+## Basics
 Read Tom's height.
 
 Use the option `-i|--input` to specify a file as input. Otherwise Scout can read the input stream.

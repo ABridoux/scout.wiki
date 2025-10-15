@@ -2,6 +2,7 @@
 - [[Paths]]
 <details>
 <summary>Commands</summary>
+
 - [[Read]]
 - [[Set]]
 - [[Delete]]

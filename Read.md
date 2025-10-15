@@ -100,7 +100,7 @@ scout read "Robert.hobbies[#]"
 scout read "[#]"
 ```
 
-## Keys Symbols
+## Keys Symbol
 List the keys of a dictionary with the keys list `{#}` symbol.
 
 ❖ Get the keys of the Suzanne's dictionary.

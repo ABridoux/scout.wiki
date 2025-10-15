@@ -102,7 +102,7 @@ scout read "Tom" -i People.json -f json
   "height" : 175
 }
 ```
-</detail>
+</details>
 
 ### Get Dictionary or Array Count
 Get a dictionary or an array count with the `[#]` symbol.

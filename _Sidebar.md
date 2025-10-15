@@ -1,7 +1,7 @@
 - [Scout Wiki](https://github.com/ABridoux/scout/wiki)
 - [[Paths]]
 - [[Read]]
-  - [[Read#basics]]
+  - [Basics](https://github.com/ABridoux/scout/wiki/Read#basics)
 - [[Set]]
 - [[Delete]]
 - [[Add]]

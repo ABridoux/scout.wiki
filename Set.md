@@ -124,7 +124,7 @@ The library tries to infer the type of a value to set it. For instance "12.3" wi
 If necessary, it's possible to prevent this automatic type inferring and force one.
 
 - String: enclose the value with slash signs to force the value as a string: /valueAsString/.
-- Real/Double: enclose the value with tilde signs to force the value as a real: ~valueToReal~.
+- Real/Double: enclose the value with tilde signs to force the value as a real: \~valueToReal\~.
 
 ❖ Set Suzanne's third movie title to the string value "2.0".
 ```bash

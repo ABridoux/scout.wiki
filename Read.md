@@ -75,7 +75,9 @@ scout read -i People.json -f json "Tom.height"
 ```bash
 scout read "Tom"
 ```
-will output
+<details>
+<summary>Output</summary>
+
 ```json
 {
   "age" : 68,
@@ -86,6 +88,8 @@ will output
   "height" : 175
 }
 ```
+
+</details>
 
 ## Count
 It's possible to get a dictionary or an array count with the count `[#]` symbol.

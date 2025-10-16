@@ -1,14 +1,11 @@
 - [Scout Wiki](https://github.com/ABridoux/scout/wiki)
-***
-Getting Started
+### Getting Started
 - [[Install Scout]]
 - [[Examples]]
-***
-Targeting Data
+### Targeting Data
 - [[Paths]]
 - [[Predicates]]
-***
-Commands
+### Commands
 - [[Read]]
 - [[Set]]
 - [[Delete]]

@@ -10,3 +10,4 @@
 - [[Set]]
 - [[Delete]]
 - [[Add]]
+- [[List Paths]]

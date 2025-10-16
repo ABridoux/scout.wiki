@@ -4,6 +4,8 @@
 - [[Examples]]
 ***
 - [[Paths]]
+- [[Predicates]]
+***
 - [[Read]]
 - [[Set]]
 - [[Delete]]

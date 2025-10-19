@@ -9,7 +9,7 @@ scout read -i People.json -f json -l 2
 ```
 
 Output:
-```json
+```
 {
   "people" : {
     "Tom" : {

@@ -124,3 +124,61 @@ Robert_hobbies;video games;party;tennis
 > The CSV data can be exported with the `--output | -o` command
 
 ## CSV Import
+It's also possible to import a CSV to a supported format.
+
+When working with named headers is that they will be treated as paths. This can shape very precisely the structure of the converted data. For instance, the following CSV
+```csv
+name.first;name.last;hobbies[0];hobbies[1]
+Robert;Roni;acting;driving
+Suzanne;Calvin;singing;play
+Tom;Cattle;surfing;watching movies
+```
+
+will be converted to the following JSON structure.
+
+```json
+[
+  {
+    "hobbies" : [
+      "acting",
+      "driving"
+    ],
+    "name" : {
+      "first" : "Robert",
+      "last" : "Roni"
+    }
+  },
+  {
+    "hobbies" : [
+      "singing",
+      "play"
+    ],
+    "name" : {
+      "first" : "Suzanne",
+      "last" : "Calvin"
+    }
+  },
+  {
+    "name" : {
+      "first" : "Tom",
+      "last" : "Cattle"
+    },
+    "hobbies" : [
+      "surfing",
+      "watching movies"
+    ]
+  }
+]
+```
+
+When there are no headers, the input will be treated as a one or two dimension(s) array.
+
+❖ Import a CSV file "people.csv" with headers in a JSON format.
+```bash
+scout csv -i people.csv -s ";" -f json --headers
+```
+The `--headers| --no-headers` flag is needed to specify whether the CSV string begins with headers.
+
+> [!Note]
+> It’s also possible to use the standard input to provide the CSV data.
+
